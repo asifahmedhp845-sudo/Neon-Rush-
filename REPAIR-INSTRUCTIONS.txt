@@ -1,0 +1,13 @@
+NEON RUSH - GitHub flat-layout repair
+
+This package matches a GitHub repository where all JavaScript modules are in the repository root.
+
+IMPORTANT:
+1. Extract this ZIP on your computer.
+2. Open the extracted neon_flat_fix folder.
+3. Upload/replace the files INSIDE that folder in the ROOT of your existing GitHub repository.
+4. Keep the .github/workflows/main.yml file at exactly that nested path. Do not upload the .github folder contents into the repository root.
+5. Commit the changes to the main branch.
+6. Open Actions and inspect the newest Deploy NEON RUSH to GitHub Pages run.
+
+The JavaScript imports were rewritten to match the flat root layout, and index.html now points to ./main.css and ./main.js.

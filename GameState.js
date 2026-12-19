@@ -1,0 +1,8 @@
+export const GameState = {
+  MENU: 'MENU',
+  PLAYING: 'PLAYING',
+  PAUSED: 'PAUSED',
+  GAMEOVER: 'GAMEOVER',
+  SETTINGS: 'SETTINGS',
+  HOWTO: 'HOWTO'
+};

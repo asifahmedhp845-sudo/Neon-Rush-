@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#05050a" />
+<title>NEON RUSH — Run Fast. Dodge Everything. Break Your Limits.</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="stylesheet" href="./main.css" />
+</head>
+<body>
+<div id="game-container"></div>
+<div id="flash"></div>
+<div id="popups"></div>
+
+<div id="ui" class="ui-root">
+  <div id="hud" class="hud-panel hidden">
+    <div class="hud-left">
+      <div class="hud-item"><div class="hud-label">Score</div><div id="hud-score" class="hud-value">0</div></div>
+      <div class="hud-item"><div class="hud-label">Distance</div><div id="hud-distance" class="hud-value dist">0m</div></div>
+      <div class="hud-item"><div class="hud-label">Coins</div><div id="hud-coins" class="hud-value coin">0</div></div>
+    </div>
+    <div id="hud-powerups" class="hud-powerups"></div>
+    <div class="hud-right">
+      <div class="hud-item"><div class="hud-label">Speed</div><div id="hud-speed" class="hud-value">0</div></div>
+      <button id="btn-pause" class="pause-btn" aria-label="Pause">&#10074;&#10074;</button>
+    </div>
+  </div>
+
+  <div id="menu-panel" class="panel active">
+    <div class="menu-content">
+      <div id="logo">NEON<span class="logo-accent">RUSH</span></div>
+      <div id="tagline">RUN FAST. DODGE EVERYTHING. BREAK YOUR LIMITS.</div>
+      <div class="menu-stats">
+        <div class="stat"><div class="stat-label">Best Score</div><div id="stat-best-score" class="stat-value">0</div></div>
+        <div class="stat"><div class="stat-label">Best Distance</div><div id="stat-best-distance" class="stat-value">0m</div></div>
+        <div class="stat"><div class="stat-label">Total Coins</div><div id="stat-total-coins" class="stat-value">0</div></div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-play" class="btn btn-primary">Play</button>
+        <button id="btn-howto" class="btn">How to Play</button>
+        <button id="btn-settings" class="btn">Settings</button>
+      </div>
+      <div class="desktop-hint">A/D or ←/→ to move &nbsp;·&nbsp; W/↑/Space to jump &nbsp;·&nbsp; S/↓ to slide &nbsp;·&nbsp; ESC/P to pause</div>
+    </div>
+  </div>
+
+  <div id="howto-panel" class="panel hidden">
+    <div class="menu-content howto-content">
+      <div class="panel-title">HOW TO PLAY</div>
+      <div class="howto-list">
+        <div class="howto-item"><span class="kbd">← / A</span> Move left</div>
+        <div class="howto-item"><span class="kbd">→ / D</span> Move right</div>
+        <div class="howto-item"><span class="kbd">↑ / W / Space</span> Jump over low barriers</div>
+        <div class="howto-item"><span class="kbd">↓ / S</span> Slide under overhead barriers</div>
+        <div class="howto-item"><span class="kbd">ESC / P</span> Pause / Resume</div>
+        <div class="howto-item">Swipe left/right to change lanes; swipe up to jump; swipe down to slide.</div>
+        <div class="howto-item">Collect coins for score. Dodge obstacles; grab the three power-ups: Magnet, Shield, Score Boost.</div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-howto-back" class="btn btn-primary">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause-panel" class="panel hidden">
+    <div class="menu-content">
+      <div class="panel-title">PAUSED</div>
+      <div class="menu-actions">
+        <button id="btn-resume" class="btn btn-primary">Resume</button>
+        <button id="btn-pause-restart" class="btn">Restart</button>
+        <button id="btn-pause-menu" class="btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover-panel" class="panel hidden">
+    <div class="menu-content">
+      <div class="panel-title go-title">GAME OVER</div>
+      <div class="go-stats">
+        <div class="go-stat"><div class="go-label">Final Score</div><div id="go-score" class="go-value">0</div></div>
+        <div class="go-stat"><div class="go-label">Distance</div><div id="go-distance" class="go-value">0m</div></div>
+        <div class="go-stat"><div class="go-label">Coins</div><div id="go-coins" class="go-value">0</div></div>
+        <div id="go-best-row" class="go-stat"><div class="go-label">Best Score</div><div id="go-best" class="go-value">0</div></div>
+      </div>
+      <div id="go-newhi" class="new-hi hidden">NEW BEST SCORE!</div>
+      <div class="menu-actions">
+        <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+        <button id="btn-go-menu" class="btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-panel" class="panel hidden">
+    <div class="menu-content settings-content">
+      <div class="panel-title">SETTINGS</div>
+      <div class="settings-list">
+        <div class="settings-row">
+          <label>Master Volume</label>
+          <input type="range" id="set-master" min="0" max="1" step="0.05" />
+          <span id="val-master">100%</span>
+        </div>
+        <div class="settings-row">
+          <label>Music Volume</label>
+          <input type="range" id="set-music" min="0" max="1" step="0.05" />
+          <span id="val-music">60%</span>
+        </div>
+        <div class="settings-row">
+          <label>Sound Effects Volume</label>
+          <input type="range" id="set-sfx" min="0" max="1" step="0.05" />
+          <span id="val-sfx">80%</span>
+        </div>
+        <div class="settings-row">
+          <label>Mute All</label>
+          <button id="set-mute" class="btn toggle-btn">OFF</button>
+        </div>
+        <div class="settings-row">
+          <label>Visual Effects</label>
+          <button id="set-vfx" class="btn toggle-btn">ON</button>
+        </div>
+        <div class="settings-row">
+          <label>Reduced Motion</label>
+          <button id="set-reduced" class="btn toggle-btn">OFF</button>
+        </div>
+        <div class="settings-row">
+          <label>Graphics Quality</label>
+          <select id="set-quality">
+            <option>High</option><option>Medium</option><option>Low</option>
+          </select>
+        </div>
+        <div class="settings-row danger">
+          <label>Reset Saved Data</label>
+          <button id="btn-reset" class="btn btn-danger">Reset</button>
+          <div id="reset-confirm" class="reset-confirm hidden">
+            <button id="btn-reset-yes" class="btn btn-danger">Yes, Reset</button>
+            <button id="btn-reset-no" class="btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-settings-back" class="btn btn-primary">Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="touch-controls" class="hidden">
+  <div class="touch-group touch-lane">
+    <button class="touch-btn" data-action="left">L</button>
+    <button class="touch-btn" data-action="right">R</button>
+  </div>
+  <div class="touch-group touch-actions">
+    <button class="touch-btn touch-jump" data-action="jump">↑</button>
+    <button class="touch-btn touch-slide" data-action="slide">↓</button>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
